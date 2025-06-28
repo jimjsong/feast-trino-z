@@ -1,7 +1,7 @@
 from typing import Dict
 
 import pyarrow as pa
-import regex as re
+import re
 
 from feast import ValueType
 

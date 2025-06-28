@@ -1,3 +1,8 @@
+# Fork of Feast Trino Support
+
+> **Note**
+> This is a fork of the original [feast-trino](https://github.com/Shopify/feast-trino) project, which appears to be abandoned. This repository is intended to continue development and maintenance. The original license from Shopify has been retained.
+
 # Feast Trino Support
 
 Trino is not included in current [Feast](https://github.com/feast-dev/feast) roadmap, this project intends to add Trino support for Offline Store.  

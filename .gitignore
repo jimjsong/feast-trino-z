@@ -12,3 +12,6 @@ feature_repo/
 .idea
 .DS_Store
 .gitmodules
+.claude/settings.local.json
+venv
+windsurf.txt

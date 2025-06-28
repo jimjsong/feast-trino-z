@@ -3,7 +3,7 @@
 
 ROOT_DIR               := $(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 FEAST_VERSION          ?= v0.16.1
-TRINO_VERSION          ?= 364
+TRINO_VERSION          ?= 375
 PYPI_PASSWORD_SHOPIFY  ?= WRONG_PASSWORD
 VERSION                := $(shell cat VERSION)
 VERSION_TAG            := v${VERSION}
@@ -88,3 +88,21 @@ start-local-cluster:
 
 kill-local-cluster:
 	docker stop trino
+
+# Docker Compose commands
+docker-up:
+	docker-compose up -d
+
+docker-down:
+	docker-compose down
+
+docker-test:
+	docker-compose exec feast-test python test_scripts/test_trino_connection.py
+	docker-compose exec feast-test python test_scripts/test_feast_integration.py
+
+docker-shell:
+	docker-compose exec feast-test bash
+
+docker-clean:
+	docker-compose down -v
+	docker system prune -f

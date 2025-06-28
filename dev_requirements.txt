@@ -1,0 +1,16 @@
+# Development and testing dependencies
+pytest>=6.0.0
+pytest-cov
+flake8
+black
+isort>=5
+mypy
+pre-commit
+
+# Documentation
+sphinx
+sphinx-rtd-theme
+
+# Jupyter for development
+jupyter
+ipython

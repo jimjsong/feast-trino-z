@@ -1,0 +1,40 @@
+services:
+  trino:
+    image: trinodb/trino:475
+    container_name: feast-trino-server
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./config/catalog:/etc/catalog:ro
+    environment:
+      - TRINO_ENVIRONMENT=production
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/v1/info"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  postgres:
+    image: postgres:15
+    container_name: feast-postgres
+    environment:
+      POSTGRES_DB: feast
+      POSTGRES_USER: feast
+      POSTGRES_PASSWORD: feast
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init_db:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U feast -d feast"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

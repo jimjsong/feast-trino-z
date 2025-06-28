@@ -1,6 +1,6 @@
 from setuptools import setup, find_packages
 
-NAME = "feast-trino"
+NAME = "feast-trino-z"
 DESCRIPTION = "Trino support for Feast offline store"
 with open("README.md", "r") as f:
     LONG_DESCRIPTION = f.read()
@@ -9,8 +9,9 @@ with open("VERSION", "r") as f:
     VERSION = f.read()
 
 INSTALL_REQUIRE = [
-    "feast>=0.15.0,<1.0.0",
-    "trino>=0.305.0,<0.400.0",
+    "feast>=0.40.0,<1.0.0",
+    "trino>=0.335.0,<1.0.0",
+    "protobuf>=5.26.0,<6.0.0",
 ]
 
 CI_REQUIRE = [
@@ -22,17 +23,17 @@ CI_REQUIRE = [
 ]
 
 setup(
-    name=NAME,
+    name="feast-trino-z",
     version=VERSION,
-    author="Shopify",
-    author_email="developers@shopify.com",
+    author="Jim Song",
+
     description=DESCRIPTION,
     long_description=LONG_DESCRIPTION,
     long_description_content_type="text/markdown",
     python_requires=">=3.7.0",
-    url="https://github.com/Shopify/feast-trino",
+    url="https://github.com/jimjsong/feast-trino-z",
     project_urls={
-        "Bug Tracker": "https://github.com/Shopify/feast-trino/issues",
+        "Bug Tracker": "https://github.com/jimjsong/feast-trino-z/issues",
     },
     license="MIT License",
     packages=find_packages(exclude=['tests*']),

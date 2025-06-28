@@ -80,18 +80,33 @@ class TrinoOptions:
 class TrinoSource(DataSource):
     def __init__(
         self,
-        event_timestamp_column: Optional[str] = "",
-        table_ref: Optional[str] = None,
-        created_timestamp_column: Optional[str] = "",
-        field_mapping: Optional[Dict[str, str]] = None,
-        date_partition_column: Optional[str] = "",
+        *,
+        name: str,
         query: Optional[str] = None,
+        table_ref: Optional[str] = None,
+        timestamp_field: Optional[str] = None,
+        created_timestamp_column: Optional[str] = None,
+        field_mapping: Optional[Dict[str, str]] = None,
+        date_partition_column: Optional[str] = None,
+        description: Optional[str] = "",
+        tags: Optional[Dict[str, str]] = None,
+        owner: Optional[str] = "",
+        # Keep backward compatibility
+        event_timestamp_column: Optional[str] = None,
     ):
+        # Handle backward compatibility for event_timestamp_column
+        if event_timestamp_column is not None and timestamp_field is None:
+            timestamp_field = event_timestamp_column
+            
         super().__init__(
-            event_timestamp_column,
-            created_timestamp_column,
-            field_mapping,
-            date_partition_column,
+            name=name,
+            timestamp_field=timestamp_field,
+            created_timestamp_column=created_timestamp_column,
+            field_mapping=field_mapping,
+            date_partition_column=date_partition_column,
+            description=description,
+            tags=tags,
+            owner=owner,
         )
 
         self._trino_options = TrinoOptions(table_ref=table_ref, query=query)
@@ -105,7 +120,7 @@ class TrinoSource(DataSource):
         return (
             self.trino_options.table_ref == other.trino_options.table_ref
             and self.trino_options.query == other.trino_options.query
-            and self.event_timestamp_column == other.event_timestamp_column
+            and self.timestamp_field == other.timestamp_field
             and self.created_timestamp_column == other.created_timestamp_column
             and self.field_mapping == other.field_mapping
         )
@@ -117,6 +132,11 @@ class TrinoSource(DataSource):
     @property
     def query(self):
         return self._trino_options.query
+    
+    @property 
+    def event_timestamp_column(self):
+        """Backward compatibility property"""
+        return self.timestamp_field
 
     @property
     def trino_options(self):
