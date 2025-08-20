@@ -48,7 +48,7 @@ def test_trino_table_schema_from_dataframe(input_df):
 
 
 def test_pandas_dataframe_fix_batches(input_df):
-    input_df = input_df.append([input_df] * 50, ignore_index=True)
+    input_df = pd.concat([input_df] * 51, ignore_index=True)
 
     assert len(input_df) == 153
     for i, _ in enumerate(pandas_dataframe_fix_batches(df=input_df, batch_size=100)):

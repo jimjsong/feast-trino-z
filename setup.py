@@ -9,17 +9,17 @@ with open("VERSION", "r") as f:
     VERSION = f.read()
 
 INSTALL_REQUIRE = [
-    "feast>=0.40.0,<1.0.0",
-    "trino>=0.335.0,<1.0.0",
+    "feast>=0.52.0,<1.0.0",
+    "trino>=0.336.0,<1.0.0",
     "protobuf>=5.26.0,<6.0.0",
 ]
 
 CI_REQUIRE = [
-    "pytest==6.0.0",
+    "pytest==8.4.1",
     "flake8",
-    "black==19.10b0",
+    "black==25.1.0",
     "isort>=5",
-    "mypy==0.790",
+    "mypy==1.17.1",
 ]
 
 setup(

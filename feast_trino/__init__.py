@@ -16,7 +16,7 @@ if sys.version_info >= (3, 8):
 else:
     import importlib_metadata as metadata
 
-__version__ = metadata.version("feast_trino")
+__version__ = metadata.version("feast-trino-z")
 
 __all__ = [
     "TrinoOptions",
